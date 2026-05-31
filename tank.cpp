@@ -27,7 +27,7 @@ void Tank::update() {
         }
     }
 }
-
+//绘制
 void Tank::draw() {
     Color c = isPlayer ? BLUE : RED;
     
@@ -66,7 +66,7 @@ void Tank::takeDamage() {
         lives--;
     }
 }
-
+//敌人活跃度
 void Tank::activateShield() {
     if (!invincible) {
         invincible = true;
@@ -79,7 +79,7 @@ void Tank::resetCooldown() { shootCooldown = shootCooldownMax; }
 void Tank::setSpeed(float newSpeed) { speed = newSpeed; }
 void Tank::setPosition(Vector2 newPos) { position = newPos; previousPosition = newPos; }
 float Tank::getRotation() const { return rotation; }
-
+//子弹碰撞检测
 bool Tank::checkCollisionWithLine(Vector2 l1, Vector2 l2) {
     Vector2 lv = {l2.x - l1.x, l2.y - l1.y};
     float len = sqrt(lv.x*lv.x + lv.y*lv.y);

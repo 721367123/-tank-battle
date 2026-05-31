@@ -574,6 +574,7 @@ void Game::update() {
     
     if (enemies.empty()) nextLevel();
 }
+//子弹碰撞检测
 void Game::checkCollisions() {
     for (auto it = bullets.begin(); it != bullets.end();) {
         Bullet* b = *it;
@@ -646,7 +647,7 @@ void Game::checkCollisions() {
         if (!hit) it++;
     }
 }
-
+//绘制
 void Game::draw() {
     if (!gameStarted) {
         drawStartMenu();
@@ -705,7 +706,7 @@ void Game::gameOver() {
     gameRunning = false;
     gameStarted = false;
 }
-
+//游戏运行
 void Game::run() {
     while (!WindowShouldClose()) {
         handleInput();
